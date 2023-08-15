@@ -59,3 +59,27 @@ This module builds growth controls based on inputs.
 |Base_GQ|sum(Base_GQ) grouped by SOI|Group quarter population-SOI level|
 |Base_SCHL|sum(Base_SCHL) grouped by SOI|School enrollment-SOI level|
 |VacRate|(Base_HU-Base_HH) / Base_HU|Vacancy rate-SOI level ?|
+
+### 2. Agency controls
+
+|Input|file|Description|converted name|
+|--|--|--|--|
+|SOI|Demographic_Forecast.csv|Sphere of influence (agency)||
+|POP_TOT|Demographic_Forecast.csv|Total population|POP_TOT_TARGET|
+|POP_HH|Demographic_Forecast.csv|Household population|HHPOP_TARGET HHPOP_BASE|
+|POP_GRP|Demographic_Forecast.csv|GQ population|GQPOP_TARGET GQPOP_BASE|
+|POP_SCHL|Demographic_Forecast.csv|School enrollment|SCHL_TARGET SCHL_BASE|
+|HH_TOT|Demographic_Forecast.csv|Households|HH_TARGET HH_BASE|
+|EMP_TOT|Demographic_Forecast.csv|Forecasted Total Jobs|EMP_TARGET EMP_BASE|
+|EMP_EDU|Demographic_Forecast.csv|Forecasted Educational Jobs|EDU_TARGET EDU_BASE|
+|EMP_FOO|Demographic_Forecast.csv|Forecasted Food service and hospitality Jobs|FOO_TARGET FOO_BASE|
+|EMP_GOV|Demographic_Forecast.csv|Forecasted Government Jobs|GOV_TARGET GOV_BASE|
+|EMP_IND|Demographic_Forecast.csv|Forecasted Industrial Jobs|IND_TARGET IND_BASE|
+|EMP_MED|Demographic_Forecast.csv|Forecasted Medical Jobs|MED_TARGET MED_BASE|
+|EMP_OFC|Demographic_Forecast.csv|Forecasted Office Jobs|OFC_TARGET OFC_BASE|
+|EMP_OTH|Demographic_Forecast.csv|Forecasted Manufacturing Jobs ?|OTH_TARGET OTH_BASE|
+|EMP_RET|Demographic_Forecast.csv|Forecasted Retail Jobs|RET_TARGET RET_BASE|
+|EMP_AGR|Demographic_Forecast.csv|Forecasted Agricultural Jobs|AGR_TARGET AGR_BASE|
+|RACE_White|Demographic_Forecast.csv|Population by race (white, non-Hispanic)|POP_White_TARGET|
+
+### 3. TAZ controls
