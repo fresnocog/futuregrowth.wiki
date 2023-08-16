@@ -61,6 +61,9 @@ This module builds growth controls based on inputs.
 |VacRate|(Base_HU-Base_HH) / Base_HU|Vacancy rate-SOI level ?|
 
 ### 2. Agency controls
+1. read SOI level forecast EMP/POP data of base year and target year
+2. Calculated the POP/EMP growth target for each SOI. If for other futures in scenario planning, apply adjust factor to get adjusted growth target.
+* All industry jobs target adjusted by the total adjemp factor. Does different industry need their own adjust factor? for 3 futures. 
 
 |Input|file|Description|converted name|
 |--|--|--|--|
@@ -81,5 +84,30 @@ This module builds growth controls based on inputs.
 |EMP_RET|Demographic_Forecast.csv|Forecasted Retail Jobs|RET_TARGET RET_BASE|
 |EMP_AGR|Demographic_Forecast.csv|Forecasted Agricultural Jobs|AGR_TARGET AGR_BASE|
 |RACE_White|Demographic_Forecast.csv|Population by race (white, non-Hispanic)|POP_White_TARGET|
+
+
+|Output|Formula|Description|
+|--|--|--|
+|SOI_HH_Target|(1+adjPOP)*(HH_TARGET-HH_BASE)|Household growth target SOI level|
+|SOI_HU_Target|SOI_HH_Target/(1-VacRate)|Housing Units growth target SOI level (Housing unit need for HH growth)|
+|SOI_HHPOP_Target|(1+adjPOP)*(HHPOP_TARGET-HHPOP_BASE)|HH Population growth target SOI level|
+|SOI_GQ_Target|(1+adjPOP)*(GQPOP_TARGET - GQPOP_BASE)|GQ Population growth target SOI level|
+|SOI_SCHL_Target|(1+adjPOP)*(SCHL_TARGET - SCHL_BASE)|school enrollment growth target SOI level|
+|SCHL_Factor|(SOI_SCHL_Target + Base_SCHL)/Base_SCHL| Factor of Adjusted school enrollment target in Future year / base year |
+|HH_SIZE|SOI_HHPOP_Target / SOI_HH_Target|Average HH size by SOI|
+|SOI_EDU_Target|(1+adjEMP)*(EDU_TARGET-EDU_BASE)|Educational Jobs increase target SOI level|
+|SOI_FOO_Target|(1+adjEMP)*(FOO_TARGET-FOO_BASE)|Food service and hospitality Jobs increase target SOI level|
+|SOI_GOV_Target|(1+adjEMP)*(GOV_TARGET-GOV_BASE)|Government Jobs increase target SOI level|
+|SOI_IND_Target|(1+adjEMP)*(IND_TARGET-IND_BASE)|Industrial Jobs increase target SOI level|
+|SOI_MED_Target|(1+adjEMP)*(MED_TARGET-MED_BASE)|Medical Jobs increase target SOI level|
+|SOI_OFC_Target|(1+adjEMP)*(OFC_TARGET-OFC_BASE)|Office Jobs increase target SOI level|
+|SOI_OTH_Target|(1+adjEMP)*(OTH_TARGET-OTH_BASE)|Manufacturing Jobs increase target SOI level|
+|SOI_RET_Target|(1+adjEMP)*(RET_TARGET-RET_BASE)|Retail Jobs increase target SOI level|
+|SOI_AGR_Target|(1+adjEMP)*(AGR_TARGET-AGR_BASE)|Agricultural Jobs increase target SOI level|
+|SOI_EMP_Target|(1+adjEMP)*(EMP_TARGET-EMP_BASE-SOI_AGR_Target)|Total non agricultural Jobs increase target SOI level|
+|controls_soi.csv|/setup/data/|Adjusted demographic controls by SOI|
+|HU_region|sum(SOI_HU_Target)|Regional HU growth target|
+
+* SOI_EMP_Target should = (1+adjEMP)*(EMP_TARGET-EMP_BASE)-SOI_AGR_Target? 
 
 ### 3. TAZ controls
