@@ -111,3 +111,24 @@ This module builds growth controls based on inputs.
 * SOI_EMP_Target should = (1+adjEMP)*(EMP_TARGET-EMP_BASE)-SOI_AGR_Target? 
 
 ### 3. TAZ controls
+
+|Input|file|Description|converted name|
+|--|--|--|--|
+|Cube_HU_TAZ|CubeGrowth_19_35.csv|TAZ level forecasted 2019-2035 Housing unit  growth from Cube land?|TAZ_HU_Target|
+|Cube_EMP_TAZ|CubeGrowth_19_35.csv|TAZ level forecasted 2019-2035 Employment growth from Cube land?|TAZ_EMP_Target|
+|COMMUNITY|Communities.csv|Unincorporate community name||
+|SOI_HU_P|Communities|Housing Unit percentage of all Unincorporated area?||
+|SOI_EMP_P|Communities|jobs percentage of all Unincorporated area?||
+
+
+|Output|Formula|Description|
+|--|--|--|
+|TAZ_HU_Target|sum(TAZ_HU_Target), group by SOI|SOI_level HU target from Cube ? (Temporary data to calculate HU_adj)|
+|TAZ_EMP_Target|sum(TAZ_EMP_Target), group by SOI|SOI_level EMP target from Cube ?(Temporary data to calculate EMP_adj)|
+|HU_adj|SOI_HU_Target / TAZ_HU_Target| Adjust factor to adjust TAZ level HU growth target from Cube to Demographic forecast target|
+|EMP_adj|SOI_EMP_Target/ TAZ_EMP_Target| Adjust factor to adjust TAZ level EMP growth target from Cube to Demographic forecast target|
+|TAZ_HU_Target|Cube_P * TAZ_HU_Target * HU_adj| Adjusted TAZ level HU growth target|
+|TAZ_EMP_Target|Cube_P * TAZ_EMP_Target* EMP_adj| Adjusted TAZ level HU growth target|
+|controls_taz.csv|/setup/data/|taz control file adjusted from Cube Land to Demographic Forecast.|
+
+
