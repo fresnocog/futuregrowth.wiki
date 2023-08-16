@@ -112,6 +112,10 @@ This module builds growth controls based on inputs.
 
 ### 3. TAZ controls
 
+1. Read TAZ level growth forecast data from Cube Land
+2. Adjusted to Demographic forecast at SOI level.
+3. read unincorporated communities' job & emp percentage of all Unincorporated area
+
 |Input|file|Description|converted name|
 |--|--|--|--|
 |Cube_HU_TAZ|CubeGrowth_19_35.csv|TAZ level forecasted 2019-2035 Housing unit  growth from Cube land?|TAZ_HU_Target|
