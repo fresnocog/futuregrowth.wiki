@@ -27,7 +27,8 @@ Read base year, target year, file location. from the runall.bat file
 
 ### Calculate bike skim indexes
 Where bike_skim = 0, IDX_Bike = 0, OD in same MAZ or no access by bike
-Where bike_skim > 0, IDX_Bike = percent rank of bike_skim.   Lower IDX_Bike stand for better bike accessibility to jobs. NOTE: 0 means no bike accessibility to jobs.
+Where bike_skim > 0, IDX_Bike = percent rank of bike_skim.   Higher IDX_Bike stand for better bike accessibility to jobs. 
+
 Issue : This formula doesn't consider limitation of bike trip distance. 30 minutes bike trip(12 mph) = 6 miles. maybe set the 10 miles as a limit.
         For example, Place A have access to 10 jobs with in 1 miles, Place B have access to 100 jobs within 20 miles. A & B would have same accessibility score. But 20 miles are beyond typical bike commute distance.   
 Issue 2 : Using rank IDX will underestimate the difference between high accessibility area and low accessibility area
@@ -54,7 +55,7 @@ Question: Does it need add IVTT and waiting time together? So transit frequency 
 
 ### Calculate transit skim indexes
 Where transit_skim= 0, IDX_Transit= 0, OD in same TAZ or no access by transit
-Where transit_skim> 0, IDX_Transit= percent rank of transit_skim.   Lower IDX_Transit stand for better transit accessibility to jobs. NOTE: 0 means no transit accessibility to jobs.
+Where transit_skim> 0, IDX_Transit= percent rank of transit_skim.   Higher IDX_Transit stand for better transit accessibility to jobs. 
 
 Same issues as bike accessibility issues 2 & 3 
 
@@ -77,8 +78,7 @@ Question: Use generalized time here or congested time ?
 
 ### Calculate SOV skim indexes
 Where sov_skim= 0, IDX_SOV = 0, OD in same TAZ or no access by Vehicle
-Where sov_skim> 0, IDX_SOV = percent rank of sov_skim.   Lower IDX_SOV stand for better vehicle accessibility to jobs. NOTE: 0 means no vehicle accessibility to jobs.
-
+Where sov_skim> 0, IDX_SOV = percent rank of sov_skim.   Higher IDX_SOV stand for better vehicle accessibility to jobs. 
 Same issues as bike accessibility issues 2 & 3 
 
 |Output|Formula|Description|
