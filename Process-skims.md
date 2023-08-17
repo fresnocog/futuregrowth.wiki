@@ -5,12 +5,33 @@ This module read the skims file from ABM network, and then calculate the accessi
 
 Read base year, target year, file location. from the runall.bat file
 
+
 ## Step 2 Process MAZ skims (bike)
+### Calculate bike accessibility by MAZ
+1.convert base year job from data base to array
+2. read bike skim file from ABM. Example path: dataABM_Dir/FC19_BASE_MAZ_SKM_BIKE.omx
+3. get accessibility measure "bike_skim" by employment / bike distance  . For example: for MAZ A, bike_skim = emp@MAZ_B / bike_distance_A to B + emp@MAZ_C / bike_distance_A to C + ... 
 
-|Input|file|
-|MAZ||
-|TAZ||
-|SOI||
+|Input|file|Description|
+|MAZ|Base_MAZ_2019.csv|Microzone ID|
+|TAZ|Base_MAZ_2019.csv|TAZ ID|
+|SOI|Base_MAZ_2019.csv|Sphere of influence in which the MAZ is located|
+|Base_EMP|Base_MAZ_2019.csv|base year jobs|
+|DIST_BIKE|FC19_BASE_MAZ_SKM_BIKE.omx|Bike distance (miles) for OD pair |
 
+|Output|Formula|Description|
+|emp_array_maz| ['Base_EMP'].to_numpy()|base year employment as array, temporary file |
+|bike_skim| [where DIST_BIKE > 0, sum(emp_array_maz / (DIST_BIKE + 0.01))| Bike accessibility measure(?why + 0.01? avoid  /0 error?)|
+
+### Calculate bike skim indexes
+Where bike_skim = 0, IDX_Bike = 0, OD in same MAZ or no access by bike
+Where bike_skim > 0, IDX_Bike = percent rank of bike_skim.   Lower IDX_Bike stand for better bike accessibility to jobs. NOTE: 0 means no bike accessibility to jobs.
+Issue : This formula doesn't consider limitation of bike trip distance. 30 minutes bike trip(12 mph) = 6 miles. maybe set the 10 miles as a limit.
+        For example, Place A have access to 10 jobs with in 1 miles, Place B have access to 100 jobs within 20 miles. A & B would have same accessibility score. But 20 miles are beyond typical bike commute distance.   
+Issue 2 : Using rank IDX will underestimate the difference between high accessibility area and low accessibility area
+Issue 3 : By excluding where DIST_BIKE = 0 in the calculation, the score didn't consider jobs in the origin MAZ. Accessibility in a mixed use area could be underestimate.  
+|Output|Formula|Description|
+|IDX_Bike|bike_skim.rank(pct = True)|bike accessibility index|
+|skims_maz.csv|Setup/Data/|bike accessibility index for each maz|
 ## Step 3 Process TAZ skims (Transit, SOV)
 
