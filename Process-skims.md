@@ -37,4 +37,29 @@ Issue 3 : By excluding where DIST_BIKE = 0 in the calculation, the score didn't 
 |IDX_Bike|bike_skim.rank(pct = True)|bike accessibility index|
 |skims_maz.csv|Setup/Data/|bike accessibility index for each maz|
 ## Step 3 Process TAZ skims (Transit, SOV)
+Similar to Step 2, calculate Transit and drive accessibility score from TAZ skims.
+### Calculate transit accessibility by TAZ
+### Calculate transit skim indexes
+### Calculate SOV accessibility by TAZ
+1. read Peak hour single occupancy vehicle skim file from ABM. Example path: dataABM_Dir/FC19_BASE_SKM_PK_D1.omx
+2. get accessibility measure "sov_skim" by employment / Generalized time for zone pair for medium value-of-time group. For example: for MAZ A, sov_skim = emp@MAZ_B / GENTIME_1Veh_A to B + emp@MAZ_C / GENTIME_1Veh_A to C + ... 
 
+Question: Use generalized time here or congested time ?
+|Input|file|Description|
+|--|--|--|
+|GENTIME_1Veh|FC19_BASE_SKM_PK_D1.omx|Generalized time for zone pair for medium value-of-time group(mins)|
+
+|Output|Formula|Description|
+|--|--|--|
+|sov_skim| [where GENTIME_1Veh > 0, sum(emp_array_maz / (GENTIME_1Veh + 0.01))| Vehicle accessibility measure(?why + 0.01? avoid  /0 error?)|
+
+### Calculate SOV skim indexes
+Where sov_skim= 0, IDX_SOV = 0, OD in same TAZ or no access by Vehicle
+Where sov_skim> 0, IDX_SOV = percent rank of sov_skim.   Lower IDX_SOV stand for better vehicle accessibility to jobs. NOTE: 0 means no vehicle accessibility to jobs.
+
+Same issues as bike accessibility issues 2 & 3 
+
+|Output|Formula|Description|
+|--|--|--|
+|IDX_SOV|sov_skim.rank(pct = True)|Vehicle accessibility index|
+|skims_taz.csv|Setup/Data/|drive and transit accessibility index for each taz|
