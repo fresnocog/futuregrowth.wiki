@@ -36,10 +36,32 @@ Issue 3 : By excluding where DIST_BIKE = 0 in the calculation, the score didn't 
 |--|--|--|
 |IDX_Bike|bike_skim.rank(pct = True)|bike accessibility index|
 |skims_maz.csv|Setup/Data/|bike accessibility index for each maz|
+
 ## Step 3 Process TAZ skims (Transit, SOV)
 Similar to Step 2, calculate Transit and drive accessibility score from TAZ skims.
+
 ### Calculate transit accessibility by TAZ
+1. read Peak hour walk to transit skim file from ABM. Example path: dataABM_Dir/FC19__BASE_SKM_PK_TWB.omx
+2. get accessibility measure "transit_skim" by employment / In-vehicle travel time (mins). For example: for MAZ A, transit_skim= emp@MAZ_B / IVTT_A to B + emp@MAZ_C / IVTT_A to C + ... 
+Question: Does it need add IVTT and waiting time together? So transit frequency would be considered in the index 
+|Input|file|Description|
+|--|--|--|
+|IVTT|FC19_BASE_SKM_PK_D1.omx|In-vehicle travel time (mins)|
+
+|Output|Formula|Description|
+|--|--|--|
+|transit_skim| [where IVTT> 0, sum(emp_array_maz / (IVTT+ 0.01))| Vehicle accessibility measure(?why + 0.01? avoid  /0 error?)|
+
 ### Calculate transit skim indexes
+Where transit_skim= 0, IDX_Transit= 0, OD in same TAZ or no access by transit
+Where transit_skim> 0, IDX_Transit= percent rank of transit_skim.   Lower IDX_Transit stand for better transit accessibility to jobs. NOTE: 0 means no transit accessibility to jobs.
+
+Same issues as bike accessibility issues 2 & 3 
+
+|Output|Formula|Description|
+|--|--|--|
+|IDX_Transit|transit_skim.rank(pct = True)|Transit accessibility index|
+
 ### Calculate SOV accessibility by TAZ
 1. read Peak hour single occupancy vehicle skim file from ABM. Example path: dataABM_Dir/FC19_BASE_SKM_PK_D1.omx
 2. get accessibility measure "sov_skim" by employment / Generalized time for zone pair for medium value-of-time group. For example: for MAZ A, sov_skim = emp@MAZ_B / GENTIME_1Veh_A to B + emp@MAZ_C / GENTIME_1Veh_A to C + ... 
