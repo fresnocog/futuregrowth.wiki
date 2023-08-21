@@ -34,6 +34,7 @@ If Target year = Vision year (2035), continue following process:
 1. If  remainder of dividing parcelid by 100 < HiDenPercentile*100,  assign DEVTYPE = DEVTYPE_HI. Other parcels' DEVTYPE = DEVTYPE_MI.
 This step means to "randomly" assign High density parcels.
 2. merge parcel data table with Devtype data table.
+3. Calculate adjusted Housing unit density, Employment density, Net Density(HU + no agriculture emp), at parcel level
 |Input|file|Description|
 |--|--|--|
 |DEVTYPE_MI|Data/Parcel_Data.csv|Development type name representing medium-density growth|
@@ -51,9 +52,18 @@ This step means to "randomly" assign High density parcels.
 |ACRES|Data/Parcel_Data.csv|Area, in acres|
 
 
-|Output|file|Description|
+|Output|Formula|Description|
 |--|--|--|
 |DEVTYPE|||
+|HU_Den|HU_Den * (1+adjResDen)|adjusted Housing Units density|
+|EMP_Den|EMP_Den * (1+adjEmpDen)|adjusted employment density|
+|Net_Density|HU_Den + EMP_Den -(HU + EMP - EMP_AGR)/ACRES| adjusted Housing Units + Non-agricultural employment density|
+|HU_NET|HU_Den * ACRES - HU| Adjusted HU - Existing housing units|
+|EMP_NET|EMP_Den * ACRES - EMP + EMP_AGR|Adjutesd EMP - existing EMP + existing agricultural jobs. ? QUestion|
+|NET_GROWTH|HU_NET + EMP_NET||
+|Developed| remainder of (Vacant + 1) /2| If Vacant parcel, Vacant =1,Develpoed =0. If parcel developed, Vacant =0, developed =1|
+|Incorporated|||
+
 ### Calculate static base scores
 ##   Get skim results
 ### Merge MAZ skims
