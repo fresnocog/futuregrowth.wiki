@@ -12,7 +12,7 @@ There are 6 modules in this tool. User need to set which module to run in this f
  _buildControls.py_ : [Create growth controls](https://github.com/fresnocog/futuregrowth/wiki/Create-growth-controls)
 
 2. RUN_SKIMS  
- _processSkims.py_ : Process skims
+ _processSkims.py_ : [Process skims](https://github.com/fresnocog/futuregrowth/wiki/Create-growth-controls)
 
 3. RUN_SCORING  
  _calcDevScores.py_ : [Calculate development scores](https://github.com/fresnocog/futuregrowth/wiki/Calculate-development-scores)
