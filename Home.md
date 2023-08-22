@@ -15,7 +15,7 @@ There are 6 modules in this tool. User need to set which module to run in this f
  _processSkims.py_ : Process skims
 
 3. RUN_SCORING  
- _calcDevScores.py_ : Calculate development scores
+ _calcDevScores.py_ : [Calculate development scores](https://github.com/fresnocog/futuregrowth/wiki/Calculate-development-scores)
 
 4. RUN_ALLOCATION  
  _allocateGrowth.py_ : Allocate new growth
