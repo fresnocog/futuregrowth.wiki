@@ -28,6 +28,7 @@ load the parameter file
 |RedevMinDen|setup/parameter.csv|Minimum net density (housing+jobs/acre) for redevelopment to be considered|
 
 ##   Calculate Development Score (first iteration only)
+### Calculate static base scores
 If target year not Vision year (2035), read setup/Data/parcels.csv. Then skip to next step.
 If Target year = Vision year (2035), continue following process:
 
@@ -35,6 +36,12 @@ If Target year = Vision year (2035), continue following process:
 This step means to "randomly" assign High density parcels.
 2. merge parcel data table with Devtype data table.
 3. Calculate adjusted Housing unit density, Employment density, Net Density(HU + no agriculture emp), at parcel level
+4. Using Net_density (density of potential HU +  EMP growth ) to filter parcel vacant or consider to redevelopment
+5. Calculate Cons Index  If parcel contain part of groundwater recharge area or important farmland. then less likely to develop. For unincorporated area, lower score if contain important farmland
+QUESTION: Why FMMP_G(Percent of parcel area designated as grazing land) not included in this calculation. Question: If incorporated area, a parcel with even 100% important farmland would get 0.5 point. For unincorporated area, a parcel with 40% important farmland would only get 0.4 point.
+
+6. Calculate Base score using weighted sum of Index of Cons, Infill, VMT and Density 
+Question: IDX_VMT. 0.0 high VMT. So parcel with Higher VMT means less less likely to develop? And how IDX_VMT generated? VMT per capita or total VMT?
 
 |Input|file|Description|
 |--|--|--|
@@ -57,6 +64,9 @@ This step means to "randomly" assign High density parcels.
 |FMMP_S|Data/Parcel_Data.csv|Percent of parcel area designated as farmland of statewide importance|
 |FMMP_U|Data/Parcel_Data.csv|Percent of parcel area designated as unique farmland|
 |Infill|Data/Parcel_Data.csv|Distance to nearest incorporated area, in feet|
+|MU|?|?no source|
+|HU_SF_P|?|?no source |
+|IDX_VMT|Data/Parcel_Data.csv|VMT index (0.0 for high VMT, 1.0 for low VMT)|
 
 |Output|Formula|Description|
 |--|--|--|
@@ -65,17 +75,20 @@ This step means to "randomly" assign High density parcels.
 |EMP_Den|EMP_Den * (1+adjEmpDen)|adjusted employment density|
 |Net_Density|HU_Den + EMP_Den -(HU + EMP - EMP_AGR)/ACRES| adjusted Housing Units + Non-agricultural employment density|
 |HU_NET|HU_Den * ACRES - HU| Adjusted HU - Existing housing units|
-|EMP_NET|EMP_Den * ACRES - EMP + EMP_AGR|Adjutesd EMP - existing EMP + existing agricultural jobs. ? QUestion|
+|EMP_NET|EMP_Den * ACRES - EMP + EMP_AGR|Adjutesd EMP - existing EMP + existing agricultural jobs. ? Question|
 |NET_GROWTH|HU_NET + EMP_NET||
 |Developed| remainder of (Vacant + 1) /2| If Vacant parcel, Vacant =1,Develpoed =0. If parcel developed, Vacant =0, developed =1|
 |Incorporated|If SOI = Unincorporated: Incorporated = 0, else Incorporated = 0|1:Incorporated; 0: Unincorporated|
 |Parcels|filter keep rows that Net_Density - RedevMinDen * Developed > 0|filter parcel vacant or consider to redevelopment|
 |Cons_GW|(1-GW_IDX).clip(0,1)|Score of whether a parcel contain Groundwater recharge area(0: 100% in Groundwater recharge area, 1: 0% in Groundwater recharge area)|
-|Cons_F|1-(FMMP_L+FMMP_P+FMMP_S+FMMP_U)/2 - (1-Incorporated )* FMMP_P + FMMP_S + FMMP_U).clip(0,1)|Score of % of a parcel with in important farmland (0: 100% within, 1: 0% important farmland); If unincorporated, lower score for parcels contains farmland. QUESTION: Why FMMP_G(Percent of parcel area designated as grazing land) not included in this calculation. Question: If incorporated area, a parcel with even 100% important farmland would get 0.5 point. For unincorporated area, a parcel with 40% important farmland would only get 0.4 point.|
+|Cons_F|1-(FMMP_L+FMMP_P+FMMP_S+FMMP_U)/2 - (1-Incorporated )* FMMP_P + FMMP_S + FMMP_U).clip(0,1)|Score of % of a parcel with in important farmland (0: 100% within, 1: 0% important farmland); If unincorporated, lower score for parcels contains farmland. |
 |IDX_Cons|Min of Cons_GW and Cons_F|Lower value of Cons_GW and Cons F. 0: less likely to develop(High percent of area designated as groundwater recharge area or important farmland)|
-|IDX_Infill|(1-Infill/10560).clip(0,1)|0: Greater than or equal to 2 miles to nearest incorporated area. 1: with in incorporated area|
+|IDX_Infill|(1-Infill/10560).clip(0,1)|0: Greater than or equal to 2 miles to nearest incorporated area. 1: with in incorporated area. Question: why 2 miles|
+|IDX_Den|Net_Density/max(Net_Density)|Index of new growth density rank. 0: lowest net density; 1: highest net density|
+|IDX_MU|MU|? no source|
+|IDX_SF|HU_SF_P|? no source|
+|BASE_SCORE|IDX_Cons * wtCons + IDX_Infill * wtInfill + IDX_Den * wtDensity + IDX_VMT * wtVMT + (0.01*(1-Dist_Col/10560).clip(0,1))|Base score of each parcel|
 
-### Calculate static base scores
 ##   Get skim results
 ### Merge MAZ skims
 ### Merge TAZ skims
