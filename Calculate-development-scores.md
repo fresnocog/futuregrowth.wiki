@@ -49,9 +49,9 @@ Question: IDX_VMT. 0.0 high VMT. So parcel with Higher VMT means less less likel
 |parcelid|Data/Parcel_Data.csv|Unique Parcel ID|
 |DEVTYPE|Data/DevTypes.csv|Unique Parcel ID|
 |SOI|Setup/Data/controls_soi.csv(file generated in module 2)||
-|VacRate|Setup/Data/controls_soi.csv(file generated in module 2)||
-|HH_SIZE|Setup/Data/controls_soi.csv(file generated in module 2)||
-|SCHL_Factor|Setup/Data/controls_soi.csv(file generated in module 2)||
+|VacRate|Setup/Data/controls_soi.csv(file generated in module 2)|Average Vacancy rate by SOI|
+|HH_SIZE|Setup/Data/controls_soi.csv(file generated in module 2)|Average HH size by SOI|
+|SCHL_Factor|Setup/Data/controls_soi.csv(file generated in module 2)|Factor of Adjusted school enrollment target in Future year / base year|
 |HU_Den|Data/DevTypes.csv|Development Type name|
 |EMP_Den|Data/DevTypes.csv|Gross employment density, per acre|
 |HU|Data/Parcel_Data.csv|Existing housing units|
@@ -91,6 +91,7 @@ Question: IDX_VMT. 0.0 high VMT. So parcel with Higher VMT means less less likel
 
 ##   Get skim results
 ### Merge MAZ skims
+### Merge TAZ skims
 1. read Setup/Data/skims_maz.csv, result from module "Process Skim". Assign the Bike accessibility score of a MAZ to each parcels within this MAZ.
 2. read Setup/Data/skims_taz.csv, result from module "Process Skim". Assign the Transit and SOV accessibility score of a MAZ to each parcels within this MAZ.
 |Input|file|Description|
@@ -106,6 +107,36 @@ Question: IDX_VMT. 0.0 high VMT. So parcel with Higher VMT means less less likel
 |IDX_Transit|joint with skims_taz by TAZ|Transit accessibility index at parcel level|
 |IDX_SOV|joint with skims_taz by TAZ|SOV accessibility index at parcel level|
 
-### Merge TAZ skims
 ##   Calculate development scores
+1. Calculate total score by weighted sum of base score and accessibility score. 
+2. calculate adjust development score, by adjust factors of mixed use, single family share, TOD, DT
+3. Where HU_Den >0, adjust Total score by IDX_Den and penalty factor for Housing Unit Density 
+4. If target year >= Vision year, where Infill = 0 (located in an incorporated area), adjust total score by penalty factor for Infill
+Question:  IDX_MU,  IDX_SF  cant find data.
+|Input|file|Description|
+|--|--|--|
+|SCORE_ADJ|Data/Parcel_Data.csv|Adjustment to final development score (setting to 0 restricts parcel from receiving new growth);values 1, 0.5, 0.1, 0.05, 0|
+|penaltyRedev|setup/parameter.csv|How much to penalize developed parcels|
+|Developed|result from "Calculate Development Score" step|If Vacant parcel,Develpoed =0. If parcel developed,developed =1|
+|adjSF |setup/parameter.csv|How much to increase (positive) or decrease (negative) share of single-family units|
+|IDX_SF||?|
+|adjMU|setup/parameter.csv|How much to increase (positive) or decrease (negative) share of mixed-use development types|
+|IDX_MU||?|
+|adjTOD|setup/parameter.csv|How much to incentivize growth near high-quality transit|
+|TOD|Data/Parcel_Data.csv|Transit oriented development flag (within half-mile of BRT)|
+|adjDT|setup/parameter.csv|How much to incentivize growth in downtown Fresno|
+|DT|Data/Parcel_Data.csv|Downtown flag (within Fresno downtown planning area)|
+
+|Output|Formula|Description|
+|--|--|--|
+|TOTAL_SCORE|BASE_SCORE + IDX_Bike * wtBike + IDX_Transit * wtTransit + IDX_SOV * wtSOV|total development score|
+|TOTAL_SCORE(adjusted)|TOTAL_SCORE * SCORE_ADJ * (1-penaltyRedev * Developed) * (1+adjSF * IDX_SF) * (1+adjMU*IDX_MU) * (1+adjTOD*TOD) * (1+adjDT * DT) |total development score|
+|parcels_Final.csv|Setup/Data|save parcel file with total scores|
 ##   Create development table
+1. read 'SOI','SOI_HU_Target','SOI_EMP_Target' from Forecast(controls_soi.csv)
+2. If target year = vision year, merge parcel_final with Cube_Growth (controls_taz.csv) by TAZ as development table  # So Cube Growth is used when running 2035 ?
+3. If target year and vision year are not same, merge parcel_final with devtable.csv by parcel as development table 
+Question: How did devtable.csv generated?  Answer: It has to run year 2035 first. Devtable generated at this step.
+4. Merge Forecast(controls_soi.csv) and devtable by SOI.
+5. DevTable = DevTable.sort_values(by=['TAZ', 'TOTAL_SCORE'], ascending=[True, False]).reset_index(drop=True)  Q: how to understand this step.
+6. Save Devtable as Setup/Data/devtable.csv
