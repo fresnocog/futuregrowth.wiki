@@ -91,6 +91,21 @@ Question: IDX_VMT. 0.0 high VMT. So parcel with Higher VMT means less less likel
 
 ##   Get skim results
 ### Merge MAZ skims
+1. read Setup/Data/skims_maz.csv, result from module "Process Skim". Assign the Bike accessibility score of a MAZ to each parcels within this MAZ.
+2. read Setup/Data/skims_taz.csv, result from module "Process Skim". Assign the Transit and SOV accessibility score of a MAZ to each parcels within this MAZ.
+|Input|file|Description|
+|--|--|--|
+|MAZ|Setup/Data/skims_maz.csv|Micro analysis zone|
+|IDX_bike|Setup/Data/skims_maz.csv|bike accessibility index, result from module "Process Skim"| 
+|IDX_Transit|Setup/Data/skims_taz.csv|Transit accessibility index, result from module "Process Skim"| 
+|IDX_SOV|Setup/Data/skims_taz.csv|SOV accessibility index, result from module "Process Skim"| 
+
+|Output|Formula|Description|
+|--|--|--|
+|IDX_Bike|joint with skim_maz by MAZ|Bike accessibility index at parcel level|
+|IDX_Transit|joint with skims_taz by TAZ|Transit accessibility index at parcel level|
+|IDX_SOV|joint with skims_taz by TAZ|SOV accessibility index at parcel level|
+
 ### Merge TAZ skims
 ##   Calculate development scores
 ##   Create development table
