@@ -94,6 +94,7 @@ Question: IDX_VMT. 0.0 high VMT. So parcel with Higher VMT means less less likel
 ### Merge TAZ skims
 1. read Setup/Data/skims_maz.csv, result from module "Process Skim". Assign the Bike accessibility score of a MAZ to each parcels within this MAZ.
 2. read Setup/Data/skims_taz.csv, result from module "Process Skim". Assign the Transit and SOV accessibility score of a MAZ to each parcels within this MAZ.
+
 |Input|file|Description|
 |--|--|--|
 |MAZ|Setup/Data/skims_maz.csv|Micro analysis zone|
@@ -113,6 +114,7 @@ Question: IDX_VMT. 0.0 high VMT. So parcel with Higher VMT means less less likel
 3. Where HU_Den >0, adjust Total score by IDX_Den and penalty factor for Housing Unit Density 
 4. If target year >= Vision year, where Infill = 0 (located in an incorporated area), adjust total score by penalty factor for Infill
 Question:  IDX_MU,  IDX_SF  cant find data.
+
 |Input|file|Description|
 |--|--|--|
 |SCORE_ADJ|Data/Parcel_Data.csv|Adjustment to final development score (setting to 0 restricts parcel from receiving new growth);values 1, 0.5, 0.1, 0.05, 0|
