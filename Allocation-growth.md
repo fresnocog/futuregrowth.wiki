@@ -33,38 +33,41 @@ Q need to understand how this section works and why there need multiple cycles.
 ## Calculate new growth for parcels
 |Input|||
 |--|--|--|
-|HU_SF_P|||
-|HU_MF_P|||
-|HU_OTH_P|||
-|EDU_P|||
-|FOO_P|||
-|GOV_P|||
-|IND_P|||
-|MED_P|||
-|OFC_P|||
-|OTH_P|||
-|RET_P|||
+|HU_SF_P|Data/DevTypes.csv|Share of residential units that are single-family|
+|HU_MF_P|Data/DevTypes.csv|Share of residential units that are multifamily|
+|HU_OTH_P|Data/DevTypes.csv|Share of residential units that are mobile homes|
+|EDU_P|Data/DevTypes.csv|Share of jobs that   are educational|FOO_P|Data/DevTypes.csv||
+|FOO_P|Data/DevTypes.csv|Share of jobs that are food service/hospitality|
+|GOV_P|Data/DevTypes.csv|Share of jobs that are government|
+|IND_P|Data/DevTypes.csv|Share of jobs that are industrial|
+|MED_P|Data/DevTypes.csv|Share of jobs that are medical|
+|OFC_P|Data/DevTypes.csv|Share of jobs that are office|
+|OTH_P|Data/DevTypes.csv|Share of jobs that are manufacturing|
+|RET_P|Data/DevTypes.csv|Share of jobs that are retail|
 
+Question: Where are the DevTypes file comes from.
+          What the if False in line 160 means?
 
-
-
-|Output|||
+|Output|formula|description|
 |--|--|--|
-|HH_NET|HU_NET * (1-VacRate)||
-|POP_NET|HH_NET*HH_SIZE||
-|HU_SF_NET|ACRES * HU_Den * HU_SF_P - HU_SF||
-|HU_MF_NET|ACRES * HU_Den * HU_SF_P - HU_SF||
-|HU_OTH_NET|ACRES * HU_Den * HU_SF_P - HU_SF||
-|EDU_NET|ACRES * HU_Den * HU_SF_P - HU_SF||
-|HU_MF_NET|ACRES * HU_Den * HU_SF_P - HU_SF||
-|FOO_NET|ACRES * HU_Den * HU_SF_P - HU_SF||
-|GOV_NET|ACRES * HU_Den * HU_SF_P - HU_SF||
-|IND_NET|ACRES * HU_Den * HU_SF_P - HU_SF||
-|MED_NET|ACRES * HU_Den * HU_SF_P - HU_SF||
-|OFC_NET|ACRES * HU_Den * HU_SF_P - HU_SF||
-|OTH_NET|ACRES * HU_Den * HU_SF_P - HU_SF||
-|RET_NET|ACRES * HU_Den * HU_SF_P - HU_SF||
-|AGR_NET|ACRES * HU_Den * HU_SF_P - HU_SF||
+|HH_NET|HU_NET * (1-VacRate)|New households by new develop parcels|
+|POP_NET|HH_NET*HH_SIZE|Population growth by new develop parcels|
+|HU_SF_NET|ACRES * HU_Den * HU_SF_P - HU_SF|Single family housing unit growth by new develop parcels|
+|HU_MF_NET|ACRES * HU_Den * HU_MF_P - HU_MF| Multi family housing unit growth by new develop parcels|
+|HU_OTH_NET|ACRES * HU_Den * HU_OTH_P - HU_OTH| Other family housing unit(mobile homes...) growth by new develop parcels|
+|EDU_NET|ACRES * EMP_Den * EDU_P - EMP_EDU| Education employment growth by new develop parcels|
+|FOO_NET|ACRES * EMP_Den* FOO_P- EMP_FOO| Food employment growth by new develop parcels|
+|GOV_NET|ACRES * EMP_Den* GOV_P - EMP_GOV| Governmental employment growth by new develop parcels|
+|IND_NET|ACRES * EMP_Den * HU_SF_P - HU_SF| Industry employment growth by new develop parcels|
+|MED_NET|ACRES * EMP_Den * HU_SF_P - HU_SF| Medical employment growth by new develop parcels|
+|OFC_NET|ACRES * EMP_Den * HU_SF_P - HU_SF| Office employment growth by new develop parcels|
+|OTH_NET|ACRES * EMP_Den * HU_SF_P - HU_SF| Manufacture employment growth by new develop parcels|
+|RET_NET|ACRES * EMP_Den * RET_P - EMP_RET| Retail employment growth by new develop parcels|
+|AGR_NET|-EMP_AGR| Agriculture employment decline by new develop parcels|
 
 ## Generate new base MAZ and TAZ files
+### Aggregate new growth to MAZ level
+1. Create new MAZ_Growth file: Aggregate HH_NET, POP_NET,HU_NET,EMP_NET,HU_SF_NET,HU_OTH_NET,HU_MF_NET by MAZ.
+### Determine scaling factors for rural unincorporated area
+1. rural_hu_factor; For where SOI = Unincorporate,  rural_hu_factor = sum(Base_HU) + sum(SOI_HU_Target)
 ## Generate PopSim input files
