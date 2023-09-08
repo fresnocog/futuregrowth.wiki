@@ -18,7 +18,7 @@ There are 6 modules in this tool. User need to set which module to run in this f
  _calcDevScores.py_ : [Calculate development scores](https://github.com/fresnocog/futuregrowth/wiki/Calculate-development-scores)
 
 4. RUN_ALLOCATION  
- _allocateGrowth.py_ : Allocate new growth
+ _allocateGrowth.py_ : [Allocate new growth] (https://github.com/fresnocog/futuregrowth/wiki/Allocation-growth)
 
 5. RUN_PERFORMANCE  
  _performance.py_ : Calculating performance indicators
