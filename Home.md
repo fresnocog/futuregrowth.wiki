@@ -21,7 +21,7 @@ There are 6 modules in this tool. User need to set which module to run in this f
  _allocateGrowth.py_ : [Allocate new growth](https://github.com/fresnocog/futuregrowth/wiki/Allocation-growth)
 
 5. RUN_PERFORMANCE  
- _performance.py_ : Calculating performance indicators
+ _performance.py_ : [Calculating performance indicators](https://github.com/fresnocog/futuregrowth/wiki/Calculating-performance-indicators)
 
 6. RUN_ABM_INPUTS  
  _createModelInputs.py_ : Generate ABM input files
