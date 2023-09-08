@@ -77,6 +77,21 @@ Get the unmeet employment growth need (employment  need - allocated employment)
 1. merge base maz and MAZ_ growth
 2. assign HU_facotr and emp factor = 1 for MAZ of which PLANNED is not 0. 
 3. Assign HU_facotr and emp factor = rural_hu_factor and rural_emp_factor for maz of which PLANNED = 0
-4. where school factor ==0, set school factor == 1. WHY?   allocate growth.py  line 206
+4. where school factor ==0, set school factor == 1. WHY?   allocate growth.py  line 206   (school factor = 1 means no adjustment needed.)
+5. Calculate the adjusted numbers:
+ (1) POP = HH_POP * HU_Factor + POP_NET     (so POP is household population only.)
+ (2) HH = Base_HH * HU_Factor + HH_NET
+ (3) HU = Base_HU * HU_Factor + HU_NET
+ (4) HU_SF =  HU_SF* HU_Factor + HU_SF_NET
+ (5) HU_MF = HU_MF* HU_Factor + HU_MF_NET
+ (6) HU_OTH = HU_OTH* HU_Factor + HU_OTH_NET
+ (7) HU = HU_SF + HU_MF + HU_OTH(then what 's the point to calculate the HU above? )
+ (8) EMP_XXX = Base_XXX * EMP_Factor + XXX_NET (XXX: EDU, FOO, GOV, IND, MED, OFC, OTH, RET, AGR)
+ (9)  GQ : XXX = XXX * gq_factor (XXX: DORM, MEDICAL, PRISON, MILITARY)
+ (10) Students: XXX =XXX * SCHL_Factor (ELEM, HS,COLLEGE)
+6. round all result to integer. 
+7. sort by MAZ id and save file as Setup/Data/maz_new.csv
+### Generate new TAZ file
+1. Groupe MAZ file by TAZ and summarize. save file as Setup/Data/taz_new.csv
 ## Generate PopSim input files
 
