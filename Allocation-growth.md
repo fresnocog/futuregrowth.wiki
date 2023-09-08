@@ -69,5 +69,14 @@ Question: Where are the DevTypes file comes from.
 ### Aggregate new growth to MAZ level
 1. Create new MAZ_Growth file: Aggregate HH_NET, POP_NET,HU_NET,EMP_NET,HU_SF_NET,HU_OTH_NET,HU_MF_NET by MAZ.
 ### Determine scaling factors for rural unincorporated area
-1. rural_hu_factor; For where SOI = Unincorporate,  rural_hu_factor = sum(Base_HU) + sum(SOI_HU_Target)
+1. rural_hu_factor; For where SOI = Unincorporate,  rural_hu_factor = (sum(Base_MAZ$Base_HU) + sum(Forecast$SOI_HU_Target) - sum(HU_NET))/ sum(Base_MAZ$Base_HU)
+Get the unmeet housing unit growth need (Housing units need - allocated housing unit)
+2. rural_emp_factor: For where SOI = Unincorporate, rural_emp_factor = (sum(Base_MAZ$Base_EMP) + sum(Forecast$SOI_EMP_Target) - sum(EMP_NET))/ sum(Base_MAZ$Base_EMP)
+Get the unmeet employment growth need (employment  need - allocated employment)
+### Get new MAZ file
+1. merge base maz and MAZ_ growth
+2. assign HU_facotr and emp factor = 1 for MAZ of which PLANNED is not 0. 
+3. Assign HU_facotr and emp factor = rural_hu_factor and rural_emp_factor for maz of which PLANNED = 0
+4. where school factor ==0, set school factor == 1. WHY?   allocate growth.py  line 206
 ## Generate PopSim input files
+
