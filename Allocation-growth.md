@@ -78,20 +78,35 @@ Get the unmeet employment growth need (employment  need - allocated employment)
 2. assign HU_facotr and emp factor = 1 for MAZ of which PLANNED is not 0. 
 3. Assign HU_facotr and emp factor = rural_hu_factor and rural_emp_factor for maz of which PLANNED = 0
 4. where school factor ==0, set school factor == 1. WHY?   allocate growth.py  line 206   (school factor = 1 means no adjustment needed.)
-5. Calculate the adjusted numbers:
- (1) POP = HH_POP * HU_Factor + POP_NET     (so POP is household population only.)
- (2) HH = Base_HH * HU_Factor + HH_NET
- (3) HU = Base_HU * HU_Factor + HU_NET
- (4) HU_SF =  HU_SF* HU_Factor + HU_SF_NET
- (5) HU_MF = HU_MF* HU_Factor + HU_MF_NET
- (6) HU_OTH = HU_OTH* HU_Factor + HU_OTH_NET
- (7) HU = HU_SF + HU_MF + HU_OTH(then what 's the point to calculate the HU above? )
- (8) EMP_XXX = Base_XXX * EMP_Factor + XXX_NET (XXX: EDU, FOO, GOV, IND, MED, OFC, OTH, RET, AGR)
- (9)  GQ : XXX = XXX * gq_factor (XXX: DORM, MEDICAL, PRISON, MILITARY)
- (10) Students: XXX =XXX * SCHL_Factor (ELEM, HS,COLLEGE)
+5. Calculate the adjusted numbers  
+ (1) POP = HH_POP * HU_Factor + POP_NET     (so POP is household population only.)  
+ (2) HH = Base_HH * HU_Factor + HH_NET  
+ (3) HU = Base_HU * HU_Factor + HU_NET  
+ (4) HU_SF =  HU_SF* HU_Factor + HU_SF_NET  
+ (5) HU_MF = HU_MF* HU_Factor + HU_MF_NET  
+ (6) HU_OTH = HU_OTH* HU_Factor + HU_OTH_NET  
+ (7) HU = HU_SF + HU_MF + HU_OTH(then what 's the point to calculate the HU above? )  
+ (8) EMP_XXX = Base_XXX * EMP_Factor + XXX_NET (XXX: EDU, FOO, GOV, IND, MED, OFC, OTH, RET, AGR)  
+ (9)  GQ : XXX = XXX * gq_factor (XXX: DORM, MEDICAL, PRISON, MILITARY)  
+ (10) Students: XXX =XXX * SCHL_Factor (ELEM, HS,COLLEGE)  
 6. round all result to integer. 
 7. sort by MAZ id and save file as Setup/Data/maz_new.csv
 ### Generate new TAZ file
 1. Groupe MAZ file by TAZ and summarize. save file as Setup/Data/taz_new.csv
 ## Generate PopSim input files
+### Generate mazData
+Keep column "MAZ" and "HH" of new MAZ file; rename column HH as 2014 HH, then save the file as Setup/Outputs/mazData.csv
+### Generate tazData
+Keep column "TAZ" and "HU_SF","HU_MF","HU_OTH" of new MAZ file; save the file as Setup/Outputs/tazData.csv
 
+### Generate gqmaz
+1. load base_gq_noninst as sum(othnon14) of gq_maz.csv(base year data, seems like from decennial census).   
+2. Keep column "MAZ" "DORM" "MILITARY" "MEDICAL"
+3. rename as "MAZ", "univ14", "mil14", "othnon14"     (NOT CORRECT, MEDICAL is an institutional GQ. Need to use ACSB 26203GROUP QUARTERS TYPE (5 TYPES) to calculate other noninstitutional GQ)
+4. Adjust othnon14 by multiply with base_gq_noninst / sum(MEDICAL). Then round to integer. (ASSUME distribution of other Noninstitutional GQ same to Medical)
+5. save as Setup/Outputs/gq_maz.csv
+### Generate countyData
+
+Use sum(POP) as hhpop, minority_p as minp, county ="FRESNO". save the file as Setup/Outputs/countyData.csv
+
+Note: This round Popsim won't need minority input
