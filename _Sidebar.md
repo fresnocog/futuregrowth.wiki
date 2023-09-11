@@ -4,3 +4,4 @@
 + [Calculate development scores](https://github.com/fresnocog/futuregrowth/wiki/Calculate-development-scores)
 + [Allocate new growth](https://github.com/fresnocog/futuregrowth/wiki/Allocation-growth)
 + [Calculating performance indicators](https://github.com/fresnocog/futuregrowth/wiki/Calculating-performance-indicators)
++ [Induced demand](https://github.com/fresnocog/futuregrowth/wiki/Capture-Induced-demand)
