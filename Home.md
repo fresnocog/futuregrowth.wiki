@@ -24,7 +24,7 @@ There are 6 modules in this tool. User need to set which module to run in this f
  _performance.py_ : [Calculating performance indicators](https://github.com/fresnocog/futuregrowth/wiki/Calculating-performance-indicators)
 
 6. RUN_ABM_INPUTS  
- _createModelInputs.py_ : Generate ABM input files
+ _createModelInputs.py_ : [Generate ABM input files](https://github.com/fresnocog/futuregrowth/wiki/Generate-ABM-input-files)
 
 
 
