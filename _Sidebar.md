@@ -4,5 +4,5 @@
 + [Calculate development scores](https://github.com/fresnocog/futuregrowth/wiki/Calculate-development-scores)
 + [Allocate new growth](https://github.com/fresnocog/futuregrowth/wiki/Allocation-growth)
 + [Calculating performance indicators](https://github.com/fresnocog/futuregrowth/wiki/Calculating-performance-indicators)
-+ [Generate ABM inputs](https://github.com/fresnocog/futuregrowth.wiki.git)
++ [Generate ABM inputs](https://github.com/fresnocog/futuregrowth/wiki/Generate-ABM-input-files)
 + [Induced demand](https://github.com/fresnocog/futuregrowth/wiki/Capture-Induced-demand)
