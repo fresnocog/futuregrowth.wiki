@@ -20,7 +20,8 @@ This section covers the pre process for the future growth model run. It shows th
     Environment & climate
  6. wildfire potential(to be added), [USA Wildfire Hazard Potential with Demographics](https://hub.arcgis.com/maps/ce92e9a37f27439082476c369e2f4254/about), USDA
 [The California Department of Forestry and Fire Protection (CALFIRE)](https://wildfiretaskforce.org/updated-fire-hazard-severity-zone-map-available-for-public-comment/#:~:text=These%20zones%20fall%20into%20the,factors%2C%20including%20a%20changing%20climate.)
-
+ 7. woodland (to be added)
+    
 ## Attractors
  1. Accessibility by driving, transit and bike
     revised to jobs accessible within 45 minutes by car + jobs accessible within 30 minute by bike (about 5 miles)+ jobs accessible within 60 minutes by transit
