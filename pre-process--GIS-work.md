@@ -19,6 +19,7 @@ This section covers the pre process for the future growth model run. It shows th
  5. Wetland And Riparian Areas (to be added)
     Environment & climate
  6. wildfire potential(to be added), [USA Wildfire Hazard Potential with Demographics](https://hub.arcgis.com/maps/ce92e9a37f27439082476c369e2f4254/about), USDA
+[The California Department of Forestry and Fire Protection (CALFIRE)](https://wildfiretaskforce.org/updated-fire-hazard-severity-zone-map-available-for-public-comment/#:~:text=These%20zones%20fall%20into%20the,factors%2C%20including%20a%20changing%20climate.)
 
 ## Attractors
  1. Accessibility by driving, transit and bike
