@@ -18,7 +18,7 @@ This section covers the pre process for the future growth model run. It shows th
     [Critical Habitat Maps](http://ecos.fws.gov/crithab/) United States Fish and Wildlife Service
  5. Wetland And Riparian Areas (to be added)
     Environment & climate
- 6. wildfire potential, [USA Wildfire Hazard Potential with Demographics](https://hub.arcgis.com/maps/ce92e9a37f27439082476c369e2f4254/about), USDA
+ 6. wildfire potential(to be added), [USA Wildfire Hazard Potential with Demographics](https://hub.arcgis.com/maps/ce92e9a37f27439082476c369e2f4254/about), USDA
 
 ## Attractors
  1. Accessibility by driving, transit and bike
