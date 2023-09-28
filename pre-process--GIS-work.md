@@ -21,6 +21,8 @@ This section covers the pre process for the future growth model run. It shows th
  6. wildfire potential(to be added), [USA Wildfire Hazard Potential with Demographics](https://hub.arcgis.com/maps/ce92e9a37f27439082476c369e2f4254/about), USDA
 [The California Department of Forestry and Fire Protection (CALFIRE)](https://wildfiretaskforce.org/updated-fire-hazard-severity-zone-map-available-for-public-comment/#:~:text=These%20zones%20fall%20into%20the,factors%2C%20including%20a%20changing%20climate.)
  7. woodland (to be added)
+ 8. area with in County water Authority?
+ 
     
 ## Attractors
  1. Accessibility by driving, transit and bike
@@ -28,9 +30,11 @@ This section covers the pre process for the future growth model run. It shows th
     OR just jobs accessible in 30 minutes.
     OR logsum  - consider multi-model 
  2. Access to open space?(to be added)
- 3. VMT per capita. 
+ 3. VMT per capita.   (high density?)
  4. TOD  buffer of BRT lane.  
  5. Infill
+ 6. close to transit
+ 
 ## Develop type data
 Current data was from Envision Tomorrow. Any other data source? 
 
